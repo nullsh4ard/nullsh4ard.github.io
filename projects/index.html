@@ -3,15 +3,126 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Projekty — NullShard (NullBG &amp; ShardLock)</title>
+    <title>NullShard Projects — NullBG &amp; ShardLock | Screenshots &amp; Architecture</title>
     <meta
       name="description"
-      content="Podrobný prehľad projektov od NullShard: NullBG a ShardLock — screenshoty, architektúra, postup fungovania a odkazy na živé appky a GitHub repozitáre."
+      content="Deep dive into NullShard open-source projects: NullBG local AI background remover and ShardLock Windows parental control with E2EE mobile remote — screenshots, architecture, and direct links."
+    />
+    <meta
+      name="keywords"
+      content="NullShard projects, NullBG, ShardLock, AI background remover WebGPU, Windows parental control Rust Tauri, E2EE remote, nullsh4ard"
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
     <meta name="author" content="NullShard (nullsh4ard)" />
     <meta name="theme-color" content="#020306" />
     <link rel="canonical" href="https://nullsh4ard.github.io/projects/" />
     <link rel="icon" type="image/jpeg" href="../assets/logo.jpg" />
+    <link rel="apple-touch-icon" href="../assets/logo.jpg" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NullShard" />
+    <meta property="og:locale" content="sk_SK" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="https://nullsh4ard.github.io/projects/" />
+    <meta property="og:title" content="NullShard Projects — NullBG &amp; ShardLock | Screenshots &amp; Architecture" />
+    <meta
+      property="og:description"
+      content="Explore screenshots, step-by-step architecture, live web apps, and GitHub repositories for NullBG and ShardLock."
+    />
+    <meta property="og:image" content="https://nullsh4ard.github.io/assets/og-banner.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NullShard Projects — NullBG &amp; ShardLock" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NullShard Projects — NullBG &amp; ShardLock" />
+    <meta
+      name="twitter:description"
+      content="Screenshots, architecture, and direct links for NullBG and ShardLock by NullShard."
+    />
+    <meta name="twitter:image" content="https://nullsh4ard.github.io/assets/og-banner.png" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "NullShard",
+                "item": "https://nullsh4ard.github.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Projects",
+                "item": "https://nullsh4ard.github.io/projects/"
+              }
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "NullBG",
+            "description": "Free, open-source AI background remover running 100% locally in your web browser via WebGPU and WebAssembly.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Web Browser",
+            "url": "https://nullsh4ard.github.io/NullBG/",
+            "codeRepository": "https://github.com/nullsh4ard/NullBG",
+            "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+            "screenshot": [
+              "https://nullsh4ard.github.io/assets/screenshots/nullbg-live.png",
+              "https://nullsh4ard.github.io/assets/screenshots/nullbg-compare.png"
+            ],
+            "author": {
+              "@type": "Person",
+              "name": "NullShard",
+              "url": "https://nullsh4ard.github.io/"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "ShardLock",
+            "description": "Tamper-resistant Windows parental control and screen-time manager built with Rust and Tauri v2, featuring zero-knowledge AES-256-GCM remote control.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Windows, Web",
+            "softwareVersion": "0.2.2",
+            "url": "https://nullsh4ard.github.io/ShardLock/",
+            "downloadUrl": "https://github.com/nullsh4ard/ShardLock/releases/tag/v0.2.2",
+            "codeRepository": "https://github.com/nullsh4ard/ShardLock",
+            "license": "https://opensource.org/licenses/MIT",
+            "screenshot": [
+              "https://nullsh4ard.github.io/assets/screenshots/shardlock-remote.png",
+              "https://nullsh4ard.github.io/assets/screenshots/shardlock-dashboard.png"
+            ],
+            "author": {
+              "@type": "Person",
+              "name": "NullShard",
+              "url": "https://nullsh4ard.github.io/"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            }
+          }
+        ]
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

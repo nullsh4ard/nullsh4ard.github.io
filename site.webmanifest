@@ -1,0 +1,16 @@
+{
+  "name": "NullShard",
+  "short_name": "NullShard",
+  "description": "Free, privacy-first open-source software by NullShard (nullsh4ard): NullBG AI background remover and ShardLock Windows parental control.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020306",
+  "theme_color": "#020306",
+  "icons": [
+    {
+      "src": "./assets/logo.jpg",
+      "sizes": "460x460",
+      "type": "image/jpeg"
+    }
+  ]
+}
