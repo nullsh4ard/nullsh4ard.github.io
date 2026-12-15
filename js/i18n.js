@@ -95,6 +95,8 @@ export const TRANSLATIONS = {
     "contact.copyEmail": "Kopírovať adresu",
 
     "footer.copy": "© 2026 NullShard (nullsh4ard). Všetky práva vyhradené.",
+    "footer.legal": "Kód a dizajn stránky sú chránené autorským právom — kopírovanie a ďalšie šírenie bez súhlasu je zakázané.",
+    "footer.licenseLink": "Licencia (All Rights Reserved)",
 
     "toast.copiedProposal": "Návrh skopírovaný do schránky.",
     "toast.copiedEmail": "E-mail nullsh4rd@gmail.com skopírovaný.",
@@ -263,6 +265,8 @@ export const TRANSLATIONS = {
     "contact.copyEmail": "Copy Address",
 
     "footer.copy": "© 2026 NullShard (nullsh4ard). All rights reserved.",
+    "footer.legal": "Website code & design are copyright protected — unauthorized copying or redistribution is prohibited.",
+    "footer.licenseLink": "License (All Rights Reserved)",
 
     "toast.copiedProposal": "Proposal copied to clipboard.",
     "toast.copiedEmail": "Email nullsh4rd@gmail.com copied.",

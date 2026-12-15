@@ -28,4 +28,4 @@ Official portfolio, project hub, and community idea portal for **NullShard** (`h
 
 ## Copyright
 
-© 2026 NullShard (`nullsh4ard`). All rights reserved.
+© 2026 NullShard (`nullsh4ard`). **All Rights Reserved** — see [LICENSE](./LICENSE). Copying, modifying, or redistributing this website's code or design without prior written permission is prohibited.
