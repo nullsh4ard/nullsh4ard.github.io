@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NullShard — Free Open-Source Software &amp; Projects</title>
+    <meta
+      name="description"
+      content="NullShard (nullsh4ard) builds free, privacy-first open-source web and desktop tools: NullBG AI background remover and ShardLock Windows parental control &amp; E2EE remote."
+    />
+    <meta name="author" content="NullShard (nullsh4ard)" />
+    <meta name="theme-color" content="#020306" />
+    <link rel="canonical" href="https://nullsh4ard.github.io/" />
+    <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nullsh4ard.github.io/" />
+    <meta property="og:title" content="NullShard — Free Open-Source Software &amp; Projects" />
+    <meta
+      property="og:description"
+      content="Explore free open-source tools by NullShard, suggest the next app to build, and connect on GitHub, TikTok, or email."
+    />
+    <meta property="og:image" content="https://nullsh4ard.github.io/assets/logo.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <canvas id="shard-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-grid" aria-hidden="true"></div>
+
+    <div class="site-shell">
+      <!-- Navbar -->
+      <header class="navbar">
+        <div class="container navbar-inner">
+          <a href="./" class="brand">
+            <span class="ns-logo-wrap brand-logo-box">
+              <img src="./assets/logo.jpg" alt="NullShard Logo" class="ns-logo-img" width="38" height="38" />
+            </span>
+            <span class="brand-text">
+              <span>NullShard</span>
+              <span class="brand-sub">nullsh4ard</span>
+            </span>
+          </a>
+
+          <nav class="nav-links" aria-label="Main navigation">
+            <a href="./" class="nav-link is-active" data-i18n="nav.home">Domov</a>
+            <a href="./projects/" class="nav-link" data-i18n="nav.projects">Projekty</a>
+            <a href="#ideas" class="nav-link" data-i18n="nav.ideas">Návrhy</a>
+            <a href="#contact" class="nav-link" data-i18n="nav.contact">Kontakt</a>
+          </nav>
+
+          <div class="nav-actions">
+            <div class="lang-switch" role="group" aria-label="Language switcher">
+              <button type="button" class="lang-btn is-active" data-lang-btn="sk" aria-pressed="true">SK</button>
+              <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+            </div>
+
+            <a
+              href="https://github.com/nullsh4ard"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="icon-btn"
+              data-i18n-aria="nav.githubAria"
+              aria-label="GitHub profil nullsh4ard"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              id="nav-mobile-toggle"
+              class="icon-btn nav-mobile-toggle"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+              data-i18n-aria="nav.menuAria"
+              aria-label="Otvoriť navigáciu"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <div class="mobile-drawer-links">
+          <a href="./" class="nav-link is-active" data-i18n="nav.home">Domov</a>
+          <a href="./projects/" class="nav-link" data-i18n="nav.projects">Projekty</a>
+          <a href="#ideas" class="nav-link" data-i18n="nav.ideas">Návrhy</a>
+          <a href="#contact" class="nav-link" data-i18n="nav.contact">Kontakt</a>
+        </div>
+      </div>
+
+      <main>
+        <!-- Hero -->
+        <section class="hero">
+          <div class="container hero-grid">
+            <div>
+              <span class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span data-i18n="hero.eyebrow">OPEN-SOURCE • ZADARMO • BEZ TRACKINGU</span>
+              </span>
+
+              <h1 class="hero-title" data-i18n="hero.title">
+                Ostrý softvér. <span class="text-shard-gradient">Nulové nezmysly.</span>
+              </h1>
+
+              <p class="hero-desc" data-i18n="hero.desc">
+                Tvorím bezplatné, súkromie rešpektujúce webové a desktopové nástroje bez predplatného, reklám a zbytočného balastu. Pozri si projekty, navrhni ďalšiu free appku alebo pomôž vylepšiť tie súčasné.
+              </p>
+
+              <div class="hero-cta-row">
+                <a href="./projects/" class="btn btn-primary">
+                  <span data-i18n="hero.ctaProjects">Preskúmať projekty</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+
+                <a href="#ideas" class="btn btn-secondary">
+                  <span data-i18n="hero.ctaIdeas">Navrhnúť projekt</span>
+                </a>
+              </div>
+
+              <div class="hero-telemetry">
+                <div class="telemetry-item">
+                  <span class="telemetry-val" data-i18n="hero.stat1Val">100% Free</span>
+                  <span class="telemetry-label" data-i18n="hero.stat1Label">Žiadne paywally ani vodoznaky</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-val" data-i18n="hero.stat2Val">On-Device / E2EE</span>
+                  <span class="telemetry-label" data-i18n="hero.stat2Label">Dáta zostávajú u teba</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-val" data-i18n="hero.stat3Val">Open Source</span>
+                  <span class="telemetry-label" data-i18n="hero.stat3Label">Kód dostupný na GitHube</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Glowing Emblem Stage -->
+            <div class="hero-emblem-wrap">
+              <div class="hero-emblem-stage">
+                <div class="emblem-aura" aria-hidden="true"></div>
+                <div class="emblem-ring emblem-ring--outer" aria-hidden="true"></div>
+                <div class="emblem-ring emblem-ring--inner" aria-hidden="true"></div>
+                <div class="emblem-prism-frame">
+                  <div class="emblem-prism-inner">
+                    <img src="./assets/logo.jpg" alt="NullShard NS Crystal Emblem" class="ns-logo-img" width="280" height="280" />
+                  </div>
+                </div>
+                <div class="emblem-badge emblem-badge--top" data-i18n="hero.badgeTop">RUST • TS • WEBGPU</div>
+                <div class="emblem-badge emblem-badge--bottom" data-i18n="hero.badgeBottom">nullsh4ard.github.io</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Featured Projects Preview -->
+        <section id="projects" class="section">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <div>
+                <span class="eyebrow">
+                  <span class="eyebrow-dot" aria-hidden="true"></span>
+                  <span data-i18n="homeProjects.eyebrow">AKTUÁLNA TVORBA</span>
+                </span>
+                <h2 class="section-title" data-i18n="homeProjects.title">Vydané projekty</h2>
+                <p class="section-lead" data-i18n="homeProjects.lead">
+                  Každý nástroj rieši reálny problém lokálne a zadarmo. Otvor si detailný popis so screenshotmi a postupom, alebo skoč rovno do aplikácie či zdrojového kódu.
+                </p>
+              </div>
+              <a href="./projects/" class="btn btn-secondary">
+                <span data-i18n="homeProjects.allBtn">Všetky projekty &amp; screenshoty</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="projects-grid">
+              <!-- NullBG Card -->
+              <article class="shard-card project-preview-card" data-reveal>
+                <a href="./projects/#nullbg" class="project-shot-frame">
+                  <img
+                    src="./assets/screenshots/nullbg-live.png"
+                    alt="NullBG live browser app screenshot"
+                    loading="lazy"
+                  />
+                  <div class="project-shot-overlay" aria-hidden="true"></div>
+                  <div class="project-shot-meta">
+                    <span class="tag-pill" data-i18n="nullbg.tag">AI WEB APP</span>
+                    <span class="tag-pill tag-pill--muted">AGPL-3.0</span>
+                  </div>
+                </a>
+
+                <div class="project-body">
+                  <div class="project-title-row">
+                    <h3 class="project-title">NullBG</h3>
+                    <span class="project-num">01 // WEB</span>
+                  </div>
+
+                  <p class="project-summary" data-i18n="nullbg.summary">
+                    Bezplatný AI nástroj na odstránenie pozadia z fotiek priamo v tvojom prehliadači cez WebGPU / WebAssembly. Žiadne nahrávanie na server, plné rozlíšenie a štetec na doladenie.
+                  </p>
+
+                  <div class="tech-row">
+                    <span class="tech-chip">React 19</span>
+                    <span class="tech-chip">TypeScript</span>
+                    <span class="tech-chip">WebGPU / WASM</span>
+                    <span class="tech-chip">ONNX ISNet</span>
+                  </div>
+
+                  <div class="project-actions">
+                    <a href="./projects/#nullbg" class="btn btn-primary btn-sm" data-i18n="homeProjects.readMore">
+                      Ako to funguje &amp; screenshoty
+                    </a>
+                    <a
+                      href="https://nullsh4ard.github.io/NullBG/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-ghost btn-sm"
+                    >
+                      <span data-i18n="homeProjects.openLive">Otvoriť appku</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                    <a
+                      href="https://github.com/nullsh4ard/NullBG"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-ghost btn-sm"
+                    >
+                      <span data-i18n="homeProjects.github">GitHub Repo</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ShardLock Card -->
+              <article class="shard-card project-preview-card" data-reveal>
+                <a href="./projects/#shardlock" class="project-shot-frame">
+                  <img
+                    src="./assets/screenshots/shardlock-remote.png"
+                    alt="ShardLock E2EE Remote Web App screenshot"
+                    loading="lazy"
+                  />
+                  <div class="project-shot-overlay" aria-hidden="true"></div>
+                  <div class="project-shot-meta">
+                    <span class="tag-pill" data-i18n="shardlock.tag">WINDOWS + E2EE PWA</span>
+                    <span class="tag-pill tag-pill--muted">MIT • v0.2.2</span>
+                  </div>
+                </a>
+
+                <div class="project-body">
+                  <div class="project-title-row">
+                    <h3 class="project-title">ShardLock</h3>
+                    <span class="project-num">02 // RUST</span>
+                  </div>
+
+                  <p class="project-summary" data-i18n="shardlock.summary">
+                    Odolná rodičovská kontrola a správa času pri obrazovke pre Windows v Ruste a Tauri v2. Sleduje médiá, blokuje appky aj weby a ponúka zero-knowledge diaľkové ovládanie z mobilu.
+                  </p>
+
+                  <div class="tech-row">
+                    <span class="tech-chip">Rust</span>
+                    <span class="tech-chip">Tauri v2</span>
+                    <span class="tech-chip">AES-256-GCM</span>
+                    <span class="tech-chip">Cloudflare Relay</span>
+                  </div>
+
+                  <div class="project-actions">
+                    <a href="./projects/#shardlock" class="btn btn-primary btn-sm" data-i18n="homeProjects.readMore">
+                      Ako to funguje &amp; screenshoty
+                    </a>
+                    <a
+                      href="https://nullsh4ard.github.io/ShardLock/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-ghost btn-sm"
+                    >
+                      <span data-i18n="homeProjects.openLive">Otvoriť appku</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                    <a
+                      href="https://github.com/nullsh4ard/ShardLock"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-ghost btn-sm"
+                    >
+                      <span data-i18n="homeProjects.github">GitHub Repo</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="shard-card projects-more-banner" data-reveal>
+              <div>
+                <strong data-i18n="homeProjects.moreBannerTitle">
+                  Chceš vidieť kompletné screenshoty, architektúru a návod krok za krokom?
+                </strong>
+                <div style="color: var(--text-dim); font-size: 0.9rem; margin-top: 0.25rem;" data-i18n="homeProjects.moreBannerSub">
+                  Na samostatnej stránke projektov nájdeš celú galériu a rozpis fungovania pre NullBG aj ShardLock.
+                </div>
+              </div>
+              <a href="./projects/" class="btn btn-secondary">
+                <span data-i18n="homeProjects.allBtn">Všetky projekty &amp; screenshoty</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ideas & Suggestions Forge -->
+        <section id="ideas" class="section">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <div>
+                <span class="eyebrow">
+                  <span class="eyebrow-dot" aria-hidden="true"></span>
+                  <span data-i18n="ideas.eyebrow">SPOLUPRÁCA &amp; NÁPADY</span>
+                </span>
+                <h2 class="section-title" data-i18n="ideas.title">Čo mám spraviť ďalšie zadarmo?</h2>
+                <p class="section-lead" data-i18n="ideas.lead">
+                  Chýba ti nejaká užitočná free aplikácia alebo chceš vylepšiť NullBG či ShardLock? Napíš mi návrh — môžeš ho jedným klikom otvoriť ako GitHub Issue alebo poslať priamo na môj e-mail.
+                </p>
+              </div>
+            </div>
+
+            <div class="ideas-layout">
+              <!-- Inspiration Sparks -->
+              <aside class="shard-card ideas-info-card" data-reveal>
+                <h3 data-i18n="ideas.sparkHeading">Rýchla inšpirácia (klikni pre predvyplnenie)</h3>
+                <p data-i18n="ideas.sparkDesc">Nevieš odkiaľ začať? Klikni na niektorý nápad a uprav ho podľa seba.</p>
+
+                <div class="spark-list">
+                  <button
+                    type="button"
+                    class="spark-btn"
+                    data-spark
+                    data-spark-cat="new-app"
+                    data-spark-plat="Web"
+                    data-spark-title="ideas.spark1Title"
+                    data-spark-desc="ideas.spark1Desc"
+                  >
+                    <span class="spark-title" data-i18n="ideas.spark1Title">Lokálny kompresor videa / PDF v prehliadači</span>
+                    <span class="spark-desc" data-i18n="ideas.spark1Desc">
+                      Zmenšenie súborov cez WebAssembly bez limitov veľkosti a uploadu na cudzie weby.
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="spark-btn"
+                    data-spark
+                    data-spark-cat="nullbg"
+                    data-spark-plat="Web"
+                    data-spark-title="ideas.spark2Title"
+                    data-spark-desc="ideas.spark2Desc"
+                  >
+                    <span class="spark-title" data-i18n="ideas.spark2Title">Vylepšenie pre NullBG: AI Upscaler / Enhancer</span>
+                    <span class="spark-desc" data-i18n="ideas.spark2Desc">
+                      Zostrenie a zväčšenie portrétov či produktových fotiek hneď po odstránení pozadia.
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="spark-btn"
+                    data-spark
+                    data-spark-cat="shardlock"
+                    data-spark-plat="Mobile / PWA"
+                    data-spark-title="ideas.spark3Title"
+                    data-spark-desc="ideas.spark3Desc"
+                  >
+                    <span class="spark-title" data-i18n="ideas.spark3Title">Vylepšenie pre ShardLock: Týždenné štatistiky</span>
+                    <span class="spark-desc" data-i18n="ideas.spark3Desc">
+                      Prehľadné grafy stráveného času podľa aplikácií za posledných 7 dní v mobile.
+                    </span>
+                  </button>
+                </div>
+
+                <div class="ideas-direct-note" data-i18n="ideas.directNote">
+                  Radšej píšeš klasicky? Pošli správu priamo na <a href="mailto:nullsh4rd@gmail.com">nullsh4rd@gmail.com</a>.
+                </div>
+              </aside>
+
+              <!-- Interactive Proposal Builder -->
+              <form id="ideas-form" class="shard-card ideas-form-card" novalidate data-reveal>
+                <div class="form-group">
+                  <span class="form-label" data-i18n="ideas.catLabel">Typ návrhu</span>
+                  <div id="idea-category-group" class="chip-group" role="group">
+                    <button type="button" class="choice-chip is-selected" data-value="new-app" aria-pressed="true" data-i18n="ideas.catNewApp">
+                      Nový free projekt
+                    </button>
+                    <button type="button" class="choice-chip" data-value="nullbg" aria-pressed="false" data-i18n="ideas.catNullbg">
+                      Vylepšiť NullBG
+                    </button>
+                    <button type="button" class="choice-chip" data-value="shardlock" aria-pressed="false" data-i18n="ideas.catShardlock">
+                      Vylepšiť ShardLock
+                    </button>
+                    <button type="button" class="choice-chip" data-value="feedback" aria-pressed="false" data-i18n="ideas.catFeedback">
+                      Spätná väzba / Bug
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <span class="form-label" data-i18n="ideas.platLabel">Cieľová platforma</span>
+                  <div id="idea-platform-group" class="chip-group" role="group">
+                    <button type="button" class="choice-chip is-selected" data-value="Web" aria-pressed="true" data-i18n="ideas.platWeb">
+                      Web / Prehliadač
+                    </button>
+                    <button type="button" class="choice-chip" data-value="Windows" aria-pressed="false" data-i18n="ideas.platWindows">
+                      Windows
+                    </button>
+                    <button type="button" class="choice-chip" data-value="Mobile / PWA" aria-pressed="false" data-i18n="ideas.platMobile">
+                      Mobil / PWA
+                    </button>
+                    <button type="button" class="choice-chip" data-value="CLI / Tool" aria-pressed="false" data-i18n="ideas.platCli">
+                      CLI / Skript
+                    </button>
+                    <button type="button" class="choice-chip" data-value="Any" aria-pressed="false" data-i18n="ideas.platAny">
+                      Je mi to jedno
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="idea-title" class="form-label" data-i18n="ideas.titleLabel">Názov nápadu alebo vylepšenia</label>
+                  <input
+                    id="idea-title"
+                    type="text"
+                    class="form-input"
+                    data-i18n-placeholder="ideas.titlePh"
+                    placeholder="napr. Lokálny PDF spájač bez reklám alebo tmavý režim pre..."
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="idea-desc" class="form-label" data-i18n="ideas.descLabel">O čo ide a ako by to malo fungovať?</label>
+                  <textarea
+                    id="idea-desc"
+                    class="form-textarea"
+                    data-i18n-placeholder="ideas.descPh"
+                    placeholder="Popíš problém, ktorý by to malo vyriešiť, alebo funkciu, ktorá ti v apke chýba..."
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="idea-author" class="form-label" data-i18n="ideas.authorLabel">Tvoje meno / prezývka (voliteľné)</label>
+                    <input
+                      id="idea-author"
+                      type="text"
+                      class="form-input"
+                      data-i18n-placeholder="ideas.authorPh"
+                      placeholder="napr. Peter alebo @nick"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="idea-contact" class="form-label" data-i18n="ideas.contactLabel">Kontakt na teba (voliteľné)</label>
+                    <input
+                      id="idea-contact"
+                      type="text"
+                      class="form-input"
+                      data-i18n-placeholder="ideas.contactPh"
+                      placeholder="E-mail alebo Discord / TikTok"
+                    />
+                  </div>
+                </div>
+
+                <div id="idea-error" class="form-error" role="alert"></div>
+
+                <div class="form-submit-grid">
+                  <button type="button" id="submit-github" class="btn btn-primary btn-sm">
+                    <span data-i18n="ideas.btnGithub">Otvoriť ako GitHub Issue</span>
+                    <span aria-hidden="true">↗</span>
+                  </button>
+                  <button type="button" id="submit-email" class="btn btn-secondary btn-sm">
+                    <span data-i18n="ideas.btnEmail">Poslať na nullsh4rd@gmail.com</span>
+                  </button>
+                  <button type="button" id="submit-gmail" class="btn btn-ghost btn-sm" data-i18n="ideas.btnGmail">
+                    Otvoriť v Gmaili
+                  </button>
+                  <button type="button" id="submit-copy" class="btn btn-ghost btn-sm" data-i18n="ideas.btnCopy">
+                    Kopírovať text návrhu
+                  </button>
+                </div>
+
+                <p class="form-hint" data-i18n="ideas.hint">
+                  Stránka beží čisto staticky na GitHub Pages bez zberu dát — po kliknutí sa otvorí predvyplnený GitHub Issue alebo tvoj e-mailový klient.
+                </p>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- Socials & Contact -->
+        <section id="contact" class="section">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <div>
+                <span class="eyebrow">
+                  <span class="eyebrow-dot" aria-hidden="true"></span>
+                  <span data-i18n="contact.eyebrow">SOCIALS &amp; KONTAKT</span>
+                </span>
+                <h2 class="section-title" data-i18n="contact.title">Spojme sa</h2>
+                <p class="section-lead" data-i18n="contact.lead">
+                  Sleduj vývoj noviniek, krátke ukážky na TikToku alebo mi napíš priamo na e-mail ohľadom projektov, nápadov či spolupráce.
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-grid">
+              <!-- GitHub -->
+              <article class="shard-card contact-card" data-reveal>
+                <div>
+                  <div class="contact-head">
+                    <span class="contact-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                        />
+                      </svg>
+                    </span>
+                    <div>
+                      <h3>GitHub</h3>
+                      <span class="contact-handle">@nullsh4ard</span>
+                    </div>
+                  </div>
+                  <p class="contact-desc" style="margin-top: 1rem;" data-i18n="contact.githubDesc">
+                    Všetky repozitáre, zdrojové kódy, releasy a issue tracker na jednom mieste.
+                  </p>
+                </div>
+
+                <div class="contact-actions">
+                  <a
+                    href="https://github.com/nullsh4ard"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-secondary btn-sm"
+                  >
+                    <span data-i18n="contact.githubBtn">Otvoriť GitHub</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- TikTok -->
+              <article class="shard-card contact-card" data-reveal>
+                <div>
+                  <div class="contact-head">
+                    <span class="contact-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3Z"
+                        />
+                      </svg>
+                    </span>
+                    <div>
+                      <h3>TikTok</h3>
+                      <span class="contact-handle">@null.sh4rd</span>
+                    </div>
+                  </div>
+                  <p class="contact-desc" style="margin-top: 1rem;" data-i18n="contact.tiktokDesc">
+                    Krátke ukážky appiek, devlogy a zákulisie nových projektov.
+                  </p>
+                </div>
+
+                <div class="contact-actions">
+                  <a
+                    href="https://www.tiktok.com/@null.sh4rd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-secondary btn-sm"
+                  >
+                    <span data-i18n="contact.tiktokBtn">Sledovať na TikToku</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Email -->
+              <article class="shard-card contact-card" data-reveal>
+                <div>
+                  <div class="contact-head">
+                    <span class="contact-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="m3 7 9 6 9-6" />
+                      </svg>
+                    </span>
+                    <div>
+                      <h3>Email</h3>
+                      <span class="contact-handle">nullsh4rd@gmail.com</span>
+                    </div>
+                  </div>
+                  <p class="contact-desc" style="margin-top: 1rem;" data-i18n="contact.emailDesc">
+                    Pošli mi návrh na nový projekt, bug report alebo správu priamo do schránky.
+                  </p>
+                </div>
+
+                <div class="contact-actions">
+                  <a href="mailto:nullsh4rd@gmail.com?subject=NullShard%20-%20N%C3%A1vrh%20/%20Kontakt" class="btn btn-primary btn-sm" data-i18n="contact.emailBtn">
+                    Napísať e-mail
+                  </a>
+                  <a
+                    href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nullsh4rd@gmail.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-ghost btn-sm"
+                    data-i18n="contact.gmailBtn"
+                  >
+                    Gmail Web
+                  </a>
+                  <button type="button" id="copy-email-btn" class="btn btn-ghost btn-sm" data-i18n="contact.copyEmail">
+                    Kopírovať adresu
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container footer-inner">
+          <div class="footer-left">
+            <span class="ns-logo-wrap" style="width: 30px; height: 30px;">
+              <img src="./assets/logo.jpg" alt="NullShard" class="ns-logo-img" width="28" height="28" />
+            </span>
+            <span class="footer-copy" data-i18n="footer.copy">© 2026 NullShard (nullsh4ard). Všetky práva vyhradené.</span>
+          </div>
+
+          <div class="footer-links">
+            <a href="./projects/" data-i18n="nav.projects">Projekty</a>
+            <a href="#ideas" data-i18n="nav.ideas">Návrhy</a>
+            <a href="https://github.com/nullsh4ard" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.tiktok.com/@null.sh4rd" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="mailto:nullsh4rd@gmail.com">nullsh4rd@gmail.com</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module">
+      import { initI18n } from "./js/i18n.js";
+      import { initFx } from "./js/fx.js";
+      import { initIdeasForge } from "./js/ideas.js";
+
+      initI18n();
+      initFx();
+      initIdeasForge();
+    </script>
+  </body>
+</html>

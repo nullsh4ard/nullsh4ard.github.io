@@ -1,0 +1,38 @@
+name: Project Idea / Improvement
+description: Suggest a new free open-source tool or an improvement to NullBG / ShardLock.
+title: "[Idea] "
+labels: ["idea"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - New Free Project
+        - Improve NullBG
+        - Improve ShardLock
+        - Bug / General Feedback
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Target Platform
+      options:
+        - Web / Browser
+        - Windows
+        - Mobile / PWA
+        - CLI / Tool
+        - Any
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe your idea or improvement
+      placeholder: What problem does it solve and how should it work?
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Optional contact / handle
+      placeholder: GitHub, TikTok, or email
